@@ -6,6 +6,7 @@ import utils.enums.Plataformas;
 import utils.enums.Generos;
 
 public class Juego {
+	private int id;
 	private int ranking;
 	private String nombre;
 	private List<Generos> generos;
@@ -18,9 +19,14 @@ public class Juego {
 	private int other_sales;
 	private int global_sales;
 	
-	public Juego(int ranking, String nombre, List<Generos> generos, int ano, List<Plataformas> plataformas,
+	public Juego() {
+		super();
+	}
+	
+	public Juego(int id, int ranking, String nombre, List<Generos> generos, int ano, List<Plataformas> plataformas,
 			String editor, int na_sales, int eu_sales, int jp_sales, int other_sales, int global_sales) {
 		super();
+		this.id = id;
 		this.ranking = ranking;
 		this.nombre = nombre;
 		this.generos = generos;
@@ -100,10 +106,16 @@ public class Juego {
 	public void setGlobal_sales(int global_sales) {
 		this.global_sales = global_sales;
 	}
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
 
 	@Override
 	public String toString() {
-		return "Juego [ranking=" + ranking + ", nombre=" + nombre + ", generos=" + generos + ", ano=" + ano
+		return "Juego [id="+ id +", ranking=" + ranking + ", nombre=" + nombre + ", generos=" + generos + ", ano=" + ano
 				+ ", plataformas=" + plataformas + ", editor=" + editor + ", na_sales=" + na_sales + ", eu_sales="
 				+ eu_sales + ", jp_sales=" + jp_sales + ", other_sales=" + other_sales + ", global_sales="
 				+ global_sales + "]";
